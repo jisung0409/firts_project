@@ -1,3 +1,30 @@
+// 초기 로드 시 버튼 이모지 설정
+document.addEventListener('DOMContentLoaded', () => {
+    const savedTheme = localStorage.getItem('theme');
+    const btn = document.getElementById('theme-toggle-btn');
+    if (savedTheme === 'light') {
+        btn.textContent = '🌙';
+    } else {
+        btn.textContent = '☀️';
+    }
+});
+
+// 테마 (다크/라이트 모드) 전환 기능
+function toggleTheme() {
+    const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    const btn = document.getElementById('theme-toggle-btn');
+    
+    if (isLight) {
+        document.documentElement.removeAttribute('data-theme');
+        localStorage.setItem('theme', 'dark');
+        btn.textContent = '☀️';
+    } else {
+        document.documentElement.setAttribute('data-theme', 'light');
+        localStorage.setItem('theme', 'light');
+        btn.textContent = '🌙';
+    }
+}
+
 function generateMultipleGames() {
     const container = document.getElementById('result-container');
     const includeBonus = document.getElementById('bonusToggle').checked;
